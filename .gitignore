@@ -1,0 +1,18 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backups made before editing on a server
+*.bak
+*.old
+*.zip
+*.sql
+*.env
+
+# Editor folders
+.vscode/
+.idea/
+*.swp
+
+# Nothing here is a build artifact — this site is plain static files.

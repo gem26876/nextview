@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Aura L1 ambient lamp">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#122b3a"/><stop offset="1" stop-color="#070b14"/></radialGradient>
+    <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00e5ff" stop-opacity=".9"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".25"/></linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <g opacity=".3" stroke="#00e5ff" stroke-width="1" fill="none"><ellipse cx="320" cy="320" rx="240" ry="100"/><ellipse cx="320" cy="320" rx="240" ry="100" transform="rotate(60 320 320)"/><ellipse cx="320" cy="320" rx="240" ry="100" transform="rotate(120 320 320)"/></g>
+  <ellipse cx="320" cy="530" rx="130" ry="20" fill="#00e5ff" opacity=".15" filter="url(#glow)"/>
+  <path d="M320 120c70 0 110 60 110 140 0 90-50 170-110 170S210 350 210 260c0-80 40-140 110-140z" fill="url(#lamp)" filter="url(#glow)" opacity=".9"/>
+  <path d="M320 140c52 0 86 52 86 122 0 76-38 146-86 146s-86-70-86-146c0-70 34-122 86-122z" fill="#eafcff" opacity=".13"/>
+  <rect x="296" y="430" width="48" height="80" rx="12" fill="#1a2340" stroke="#3a466b" stroke-width="4"/>
+  <ellipse cx="320" cy="512" rx="76" ry="16" fill="#151c33" stroke="#3a466b" stroke-width="4"/>
+  <text x="320" y="588" text-anchor="middle" font-family="monospace" font-size="14" fill="#9db4d8">16M COLORS · APP CONTROL</text>
+</svg>

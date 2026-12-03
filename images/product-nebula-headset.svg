@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Nebula X1 headset">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#16213c"/>
+      <stop offset="1" stop-color="#070b14"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8e6ff"/>
+      <stop offset=".45" stop-color="#7d8fb5"/>
+      <stop offset="1" stop-color="#2a3450"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity=".55"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <g opacity=".35" stroke="#00e5ff" stroke-width="1">
+    <path d="M0 120h640M0 240h640M0 360h640M0 480h640M120 0v640M240 0v640M360 0v640M480 0v640"/>
+  </g>
+  <ellipse cx="320" cy="520" rx="190" ry="26" fill="#00e5ff" opacity=".08" filter="url(#glow)"/>
+  <path d="M180 300a140 140 0 0 1 280 0" fill="none" stroke="url(#metal)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M180 300a140 140 0 0 1 280 0" fill="none" stroke="url(#glass)" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+  <g transform="translate(0,10)">
+    <rect x="128" y="286" width="88" height="150" rx="38" fill="url(#metal)"/>
+    <rect x="424" y="286" width="88" height="150" rx="38" fill="url(#metal)"/>
+    <rect x="140" y="300" width="64" height="122" rx="30" fill="#0b1223" stroke="#00e5ff" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="436" y="300" width="64" height="122" rx="30" fill="#0b1223" stroke="#8b5cf6" stroke-opacity=".5" stroke-width="2"/>
+    <circle cx="172" cy="360" r="20" fill="url(#glass)" opacity=".7" filter="url(#glow)"/>
+    <circle cx="468" cy="360" r="20" fill="url(#glass)" opacity=".7" filter="url(#glow)"/>
+  </g>
+  <g font-family="monospace" font-size="15" fill="#9db4d8" opacity=".7">
+    <text x="40" y="60">NEBULA // X1</text><text x="500" y="60">04:20</text>
+    <text x="40" y="600">SPATIAL AUDIO</text><text x="452" y="600">ONLINE</text>
+  </g>
+</svg>

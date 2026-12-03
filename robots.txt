@@ -1,0 +1,6 @@
+/* GitHub Pages does not run Apache .htaccess.
+   This keeps the local file from ever being served as content. */
+User-agent: *
+Disallow: /.htaccess
+Disallow: /SECURITY.md
+Allow: /
