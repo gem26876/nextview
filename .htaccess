@@ -24,6 +24,7 @@ Options -Indexes
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
 </IfModule>
 
 # Gzip compression (smaller responses under load)

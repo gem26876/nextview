@@ -64,13 +64,28 @@
           </div>
         </div>
         <div class="hero-visual">
-          <div class="visual-ring" aria-hidden="true"></div>
+          <div class="visual-glow" aria-hidden="true"></div>
           <div class="hero-product reveal-visual">
-            <img src="images/product-nebula-headset.svg" alt="هدست Nebula X1" width="640" height="640">
+            <div class="ba-slider" id="baSlider" role="group" aria-label="مقایسه تصویر اصلی و نسخه هوش مصنوعی" data-ba data-i18n-aria="ba.group">
+              <img class="ba-img" src="images/showcase-before.jpg" data-i18n="ba.altBefore" alt="نمای اصلی محصول نبولا X1" width="520" height="900" draggable="false">
+              <div class="ba-after-wrap">
+                <img class="ba-img" src="images/showcase-after.jpg" data-i18n="ba.altAfter" alt="نمای پردازش‌شده محصول نبولا X1" width="520" height="900" draggable="false">
+              </div>
+              <span class="ba-tag ba-tag-left" data-i18n="ba.before">اصلی</span>
+              <span class="ba-tag ba-tag-right" data-i18n="ba.after">هوش مصنوعی</span>
+              <span class="ba-hint" data-i18n="ba.hint">بکشید ←</span>
+              <div class="ba-handle" id="baHandle" role="slider" tabindex="0"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="44"
+                   data-i18n-aria="ba.drag" aria-label="کشیدن خط برای مقایسه تصاویر">
+                <span class="ba-line"></span>
+                <span class="ba-knob">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 6 4 12l5 6M15 6l5 6-5 6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
           </div>
-          <div class="float-chip chip-1"><span class="dot"></span><b>SPATIAL AUDIO</b> · فعال</div>
-          <div class="float-chip chip-2">Battery <b>94%</b> · 24h</div>
-          <div class="float-chip chip-3">LATENCY <b>12ms</b></div>
         </div>
       </div>
       <div class="scroll-hint"><i></i> <span data-i18n="hero.scroll">اسکرول کنید</span></div>

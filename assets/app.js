@@ -112,14 +112,7 @@
           .to(".hero-actions", { opacity: 1, y: 0, duration: .7 }, "-=.5")
           .to(".hero-meta", { opacity: 1, y: 0, duration: .7 }, "-=.5")
           .from(".hero-product", { opacity: 0, scale: .85, rotate: -6, duration: 1.2, ease: "power4.out" }, "-=1.4")
-          .from(".float-chip", { opacity: 0, scale: .7, y: 20, duration: .7, stagger: .12 }, "-=.6")
           .from(".scroll-hint", { opacity: 0, duration: .6 }, "-=.2");
-
-        // Floating chips
-        $$(".float-chip").forEach((chip, i) => gsap.to(chip, {
-          y: i % 2 ? 12 : -12, duration: 2.6 + i * .4, repeat: -1, yoyo: true, ease: "sine.inOut"
-        }));
-        gsap.to(".visual-ring", { rotate: 360, duration: 60, repeat: -1, ease: "none" });
 
         // Marquee
         gsap.to("#marqueeTrack", { xPercent: -50, duration: 26, repeat: -1, ease: "none" });
@@ -189,8 +182,88 @@
           scrollTrigger: { trigger: ".cta-box", start: "top 88%" } });
       });
 
+      /* ---------- Before / After comparison slider ---------- */
+      (function initBeforeAfter() {
+        const root = $("#baSlider");
+        if (!root) return;
+        const handle = $("#baHandle");
+        let pos = 44;            // current split position, %
+        let dragging = false;
+        let userTook = false;    // once the user drags, scroll stops moving it
+
+        const clamp = v => Math.max(2, Math.min(98, v));
+        const set = v => {
+          pos = clamp(v);
+          root.style.setProperty("--ba-pos", pos + "%");
+          handle.setAttribute("aria-valuenow", Math.round(pos));
+        };
+
+        const fromEvent = e => {
+          const r = root.getBoundingClientRect();
+          if (!r.width) return pos;
+          const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+          return (x / r.width) * 100;
+        };
+
+        const start = e => {
+          dragging = true;
+          userTook = true;
+          root.classList.add("is-dragging", "is-touched");
+          set(fromEvent(e));
+          if (e.cancelable) e.preventDefault();
+        };
+        const move = e => {
+          if (!dragging) return;
+          set(fromEvent(e));
+          if (e.cancelable) e.preventDefault();
+        };
+        const end = () => {
+          dragging = false;
+          root.classList.remove("is-dragging");
+        };
+
+        // Pointer covers mouse, touch and pen with one code path.
+        root.addEventListener("pointerdown", start);
+        window.addEventListener("pointermove", move, { passive: false });
+        window.addEventListener("pointerup", end);
+        window.addEventListener("pointercancel", end);
+
+        // Clicking anywhere on the image jumps the split there.
+        root.addEventListener("click", e => {
+          userTook = true;
+          root.classList.add("is-touched");
+          if (e.target.closest(".ba-handle") === null) set(fromEvent(e));
+        });
+
+        // Keyboard support for the handle
+        handle.addEventListener("keydown", e => {
+          const step = e.shiftKey ? 10 : 2;
+          if (e.key === "ArrowLeft" || e.key === "ArrowDown") { userTook = true; root.classList.add("is-touched"); set(pos - step); e.preventDefault(); }
+          else if (e.key === "ArrowRight" || e.key === "ArrowUp") { userTook = true; root.classList.add("is-touched"); set(pos + step); e.preventDefault(); }
+          else if (e.key === "Home") { userTook = true; root.classList.add("is-touched"); set(2); e.preventDefault(); }
+          else if (e.key === "End") { userTook = true; root.classList.add("is-touched"); set(98); e.preventDefault(); }
+        });
+
+        set(pos);
+
+        // Scroll sweeps the split while the panel travels through the viewport.
+        // It yields to the user the moment they touch the line.
+        if (window.ScrollTrigger && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          ScrollTrigger.create({
+            trigger: root,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+            onUpdate: self => {
+              if (dragging || userTook) return;
+              set(62 - self.progress * 28);
+            }
+          });
+        }
+      })();
+
       mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set(".reveal, .reveal-card, .hero-product, .float-chip, .scroll-hint, .cta-box", { opacity: 1, y: 0, scale: 1 });
+        gsap.set(".reveal, .reveal-card, .hero-product, .scroll-hint, .cta-box", { opacity: 1, y: 0, scale: 1 });
         $$("[data-count]").forEach(el => el.textContent = fmt(+el.dataset.count) + (el.dataset.suffix || ""));
       });
 

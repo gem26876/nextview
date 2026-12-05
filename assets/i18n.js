@@ -18,6 +18,13 @@
       "hero.cta1": "کاوش محصولات", "hero.cta2": "ببینید چگونه کار میکند",
       "hero.m1": "ساعت دوام باتری", "hero.m2": "صدای فراگیر", "hero.m3": "گارانتی بینالمللی",
       "hero.scroll": "اسکرول کنید",
+      "ba.before": "اصلی",
+      "ba.after": "هوش مصنوعی",
+      "ba.hint": "بکشید برای مقایسه",
+      "ba.drag": "خط جداکننده را برای مقایسه تصاویر بکشید",
+      "ba.group": "مقایسه تصویر اصلی و نسخه هوش مصنوعی",
+      "ba.altBefore": "نمای اصلی محصول نبولا X1",
+      "ba.altAfter": "نمای پردازش‌شده محصول نبولا X1",
       "products.eyebrow": "محصولات شاخص", "products.h1a": "ساخته شده ", "products.h1b": "برای فردا",
       "products.lead": "سه محصول، سه تجربه متفاوت. هر کدام با جزئیاتی که فقط در نگاه اول مشخص نمیشود.",
       "products.consult": "مشاوره خرید",
@@ -72,6 +79,13 @@
       "hero.cta1": "Explore products", "hero.cta2": "See how it works",
       "hero.m1": "hours of battery", "hero.m2": "spatial sound", "hero.m3": "international warranty",
       "hero.scroll": "Scroll",
+      "ba.before": "Original",
+      "ba.after": "AI",
+      "ba.hint": "Drag to compare",
+      "ba.drag": "Drag the divider to compare the images",
+      "ba.group": "Original vs AI-enhanced comparison",
+      "ba.altBefore": "Original view of the Nebula X1",
+      "ba.altAfter": "AI-enhanced view of the Nebula X1",
       "products.eyebrow": "Signature products", "products.h1a": "Built for ", "products.h1b": "tomorrow",
       "products.lead": "Three products, three distinct experiences. Each with details you won't notice at first glance.",
       "products.consult": "Get expert advice",
@@ -129,7 +143,13 @@
       const val = DICT[lang][el.dataset.i18n];
       if (val === undefined) return;
       if (el.hasAttribute("content")) el.setAttribute("content", val);
+      else if (el.tagName === "IMG") el.setAttribute("alt", val);
       else el.textContent = val;
+    });
+    // Accessible names that must follow the language too
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+      const val = DICT[lang][el.dataset.i18nAria];
+      if (val !== undefined) el.setAttribute("aria-label", val);
     });
     document.title = DICT[lang]["meta.title"];
 
