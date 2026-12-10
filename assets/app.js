@@ -187,7 +187,7 @@
         const root = $("#baSlider");
         if (!root) return;
         const handle = $("#baHandle");
-        let pos = 44;            // current split position, %
+        let pos = 46;            // current split position, %
         let dragging = false;
         let userTook = false;    // once the user drags, scroll stops moving it
 
