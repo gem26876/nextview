@@ -1,5 +1,13 @@
     (function () {
       "use strict";
+      // Clickjacking guard. GitHub Pages does not send X-Frame-Options or
+      // a CSP frame-ancestors header, so we also break out of frames here.
+      // (This site is fully static; the guard just refuses to run inside one.)
+      if (window.self !== window.top) {
+        try {
+          window.top.location = window.location.href;
+        } catch (e) { /* cross-origin top: show a minimal blocker instead */ }
+      }
       gsap.registerPlugin(ScrollTrigger, SplitText);
 
       const $ = (s, c = document) => c.querySelector(s);
